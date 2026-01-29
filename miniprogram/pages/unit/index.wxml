@@ -1,0 +1,56 @@
+<view class="container">
+  <view class="card">
+    <view class="row">
+      <view class="title" style="font-size:34rpx">{{unit.title}}</view>
+      <view class="badge">{{unit.type}}</view>
+    </view>
+    <view class="muted small" style="margin-top:8rpx">{{unit.chapter}} · {{unit.topic}}</view>
+
+    <view style="height:14rpx"></view>
+    <view class="hr"></view>
+
+    <view class="muted small">题干</view>
+    <view style="height:8rpx"></view>
+    <view>{{unit.question}}</view>
+
+    <view style="height:14rpx"></view>
+    <view class="hr"></view>
+
+    <view class="muted small">答案要点</view>
+    <view style="height:10rpx"></view>
+    <view wx:for="{{unit.answerBullets}}" wx:key="*this" style="margin-bottom:10rpx">• {{item}}</view>
+
+    <view wx:if="{{unit.template && unit.template.short}}">
+      <view style="height:14rpx"></view>
+      <view class="hr"></view>
+      <view class="muted small">简答框架（背诵用）</view>
+      <view style="height:10rpx"></view>
+      <view wx:for="{{unit.template.short}}" wx:key="*this" class="muted small" style="margin-bottom:8rpx">- {{item}}</view>
+    </view>
+
+    <view wx:if="{{unit.compare}}">
+      <view style="height:14rpx"></view>
+      <view class="hr"></view>
+      <view class="muted small">易混对比</view>
+      <view style="height:10rpx"></view>
+      <view class="row" style="gap:16rpx; align-items:flex-start;">
+        <view style="flex:1">
+          <view class="badge">{{unit.compare.a.name}}</view>
+          <view style="height:8rpx"></view>
+          <view wx:for="{{unit.compare.a.points}}" wx:key="*this" class="muted small" style="margin-bottom:8rpx">• {{item}}</view>
+        </view>
+        <view style="flex:1">
+          <view class="badge">{{unit.compare.b.name}}</view>
+          <view style="height:8rpx"></view>
+          <view wx:for="{{unit.compare.b.points}}" wx:key="*this" class="muted small" style="margin-bottom:8rpx">• {{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view style="height:16rpx"></view>
+    <view class="row" style="gap:14rpx">
+      <view style="flex:1" class="btn-primary" bindtap="addToPlan">加入计划</view>
+      <view style="flex:1" class="btn-muted" bindtap="practiceNow">立即练此考点</view>
+    </view>
+  </view>
+</view>

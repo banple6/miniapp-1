@@ -1,0 +1,45 @@
+<view class="container">
+  <view class="title">本次复习完成</view>
+  <view class="muted small">把“必复”清掉，是最直接的提分效率。</view>
+
+  <view style="height:18rpx"></view>
+
+  <view class="card">
+    <view class="row">
+      <view class="h2">核心结果</view>
+      <view class="badge">{{mode}}</view>
+    </view>
+
+    <view style="height:12rpx"></view>
+
+    <view class="kv">
+      <view class="kv-item">
+        <view class="kv-num">{{done}}/{{total}}</view>
+        <view class="kv-label">完成</view>
+      </view>
+      <view class="kv-item">
+        <view class="kv-num">{{minutes}}m</view>
+        <view class="kv-label">用时</view>
+      </view>
+      <view class="kv-item">
+        <view class="kv-num">{{fuzzyToKnown}}</view>
+        <view class="kv-label">模糊转会</view>
+      </view>
+    </view>
+
+    <view style="height:12rpx"></view>
+    <view class="hr"></view>
+    <view class="muted small">成就反馈</view>
+    <view style="height:10rpx"></view>
+    <view>必复：{{plan.required}} → 0（清零）</view>
+    <view style="height:8rpx"></view>
+    <view>薄弱点：{{plan.weakSpot.title}} 覆盖率 {{plan.weakSpot.coverage}}% → {{plan.weakSpot.coverage + 6}}%（演示）</view>
+  </view>
+
+  <view style="height:18rpx"></view>
+
+  <view class="row" style="gap:14rpx">
+    <view style="flex:1" class="btn-primary" bindtap="drillWeak">再练薄弱点 5 张</view>
+    <view style="flex:1" class="btn-muted" bindtap="backHome">返回首页</view>
+  </view>
+</view>

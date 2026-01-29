@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+unpackage/
+dist/
+
+# 微信开发者工具特定文件
+project.private.config.json
+sitemap.json

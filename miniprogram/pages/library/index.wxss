@@ -1,0 +1,6 @@
+.inp {
+  margin-top: 10rpx;
+  background: #f8fafc;
+  border-radius: 14rpx;
+  padding: 18rpx;
+}

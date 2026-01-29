@@ -1,0 +1,18 @@
+<view class="tabbar">
+  <view class="item {{selected===0?'on':''}}" bindtap="go" data-path="/pages/home/index" data-idx="0">
+    <text class="icon">🏠</text>
+    <text class="txt">首页</text>
+  </view>
+  <view class="item {{selected===1?'on':''}}" bindtap="go" data-path="/pages/review/index" data-idx="1">
+    <text class="icon">🧠</text>
+    <text class="txt">复习</text>
+  </view>
+  <view class="item {{selected===2?'on':''}}" bindtap="go" data-path="/pages/library/index" data-idx="2">
+    <text class="icon">📚</text>
+    <text class="txt">题库</text>
+  </view>
+  <view class="item {{selected===3?'on':''}}" bindtap="go" data-path="/pages/profile/index" data-idx="3">
+    <text class="icon">👤</text>
+    <text class="txt">我的</text>
+  </view>
+</view>

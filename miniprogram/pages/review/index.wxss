@@ -1,0 +1,11 @@
+.bar {
+  height: 14rpx;
+  background: #eef2f7;
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+.barFill {
+  height: 14rpx;
+  background: #1e6fff;
+  border-radius: 999rpx;
+}

@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="row">
+    <view class="title">护理学基础题库</view>
+    <view class="badge">{{filtered.length}} 个考点</view>
+  </view>
+  <view class="muted small">按考点单元组织：可背、可检索、可复述。</view>
+
+  <view style="height:14rpx"></view>
+
+  <view class="card">
+    <view class="muted small">搜索</view>
+    <input placeholder="搜：无菌 / 护理程序 / 压疮…" value="{{q}}" bindinput="onInput" class="inp" />
+    <view class="muted small" style="margin-top:10rpx">提示：后续可加“章节/专题”筛选与付费专题包。</view>
+  </view>
+
+  <view style="height:18rpx"></view>
+
+  <view wx:for="{{filtered}}" wx:key="id" class="card" style="margin-bottom:14rpx" bindtap="open" data-id="{{item.id}}">
+    <view class="row">
+      <view class="h2">{{item.title}}</view>
+      <view class="badge">{{item.type}}</view>
+    </view>
+    <view class="muted small" style="margin-top:6rpx">{{item.chapter}} · {{item.topic}}</view>
+    <view style="height:10rpx"></view>
+    <view class="muted small">关键词：{{item.keywords.join(" / ")}}</view>
+  </view>
+</view>

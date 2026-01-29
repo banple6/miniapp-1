@@ -1,0 +1,11 @@
+.chip{
+  padding: 10rpx 16rpx;
+  border-radius: 999rpx;
+  background:#f1f5f9;
+  color:#334155;
+  font-size:22rpx;
+}
+.chipOn{
+  background:#1e6fff;
+  color:#ffffff;
+}

@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="row">
+    <view class="title">我的</view>
+    <view class="badge">考研模式</view>
+  </view>
+  <view class="muted small">周报与设置先做“能用、清晰”。</view>
+
+  <view style="height:18rpx"></view>
+
+  <view class="card">
+    <view class="h2">本周概览（演示）</view>
+    <view style="height:12rpx"></view>
+    <view class="kv">
+      <view class="kv-item">
+        <view class="kv-num">4</view>
+        <view class="kv-label">连续完成天数</view>
+      </view>
+      <view class="kv-item">
+        <view class="kv-num">86m</view>
+        <view class="kv-label">有效学习时长</view>
+      </view>
+      <view class="kv-item">
+        <view class="kv-num">+12%</view>
+        <view class="kv-label">薄弱点提升</view>
+      </view>
+    </view>
+
+    <view style="height:14rpx"></view>
+    <view class="hr"></view>
+
+    <view class="muted small">提升最大的专题</view>
+    <view style="height:10rpx"></view>
+    <view>1）无菌技术</view>
+    <view>2）消毒与灭菌</view>
+    <view>3）护理程序</view>
+  </view>
+
+  <view style="height:18rpx"></view>
+
+  <view class="card">
+    <view class="h2">设置</view>
+    <view style="height:12rpx"></view>
+    <view class="row" style="padding:10rpx 0">
+      <view>默认任务时长</view>
+      <view class="badge">10 分钟</view>
+    </view>
+    <view class="hr"></view>
+    <view class="row" style="padding:10rpx 0">
+      <view>考试倒计时</view>
+      <view class="badge">可关闭</view>
+    </view>
+    <view class="hr"></view>
+    <view class="row" style="padding:10rpx 0">
+      <view>AI 复述评分</view>
+      <view class="badge">V2</view>
+    </view>
+  </view>
+</view>

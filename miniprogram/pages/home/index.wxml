@@ -1,0 +1,95 @@
+<view class="container">
+  <view class="row">
+    <view>
+      <view class="title">今日作战单</view>
+      <view class="muted small">{{dateText}} · {{statusText}}</view>
+    </view>
+    <view class="badge">{{progress}}%</view>
+  </view>
+
+  <view style="height:18rpx"></view>
+
+  <view class="card">
+    <view class="row">
+      <view class="h2">今日计划 · {{plan.minutes}} 分钟</view>
+      <view class="badge">必复优先</view>
+    </view>
+
+    <view style="height:12rpx"></view>
+
+    <view class="kv">
+      <view class="kv-item">
+        <view class="kv-num">{{plan.required}}</view>
+        <view class="kv-label">必复</view>
+      </view>
+      <view class="kv-item">
+        <view class="kv-num">{{plan.newCount}}</view>
+        <view class="kv-label">新学</view>
+      </view>
+      <view class="kv-item">
+        <view class="kv-num">{{plan.drill}}</view>
+        <view class="kv-label">加练</view>
+      </view>
+    </view>
+
+    <view style="height:14rpx"></view>
+
+    <view class="muted small">建议：先清必复，再做加练。今天做完就算完成。</view>
+
+    <view style="height:14rpx"></view>
+
+    <view class="row" style="gap:10rpx; flex-wrap:wrap;">
+      <view class="badge">时长</view>
+      <view wx:for="{{plan.minuteOptions}}" wx:key="*this"
+            class="chip {{item===plan.minutes?'chipOn':''}}"
+            bindtap="setMinutes" data-m="{{item}}">
+        {{item}} 分钟
+      </view>
+    </view>
+
+    <view style="height:16rpx"></view>
+
+    <view wx:if="{{status==='in_progress'}}" class="btn-primary" bindtap="continueSession">继续复习</view>
+    <view wx:elif="{{status==='done'}}" class="btn-primary" bindtap="goSummary">查看结算</view>
+    <view wx:else class="btn-primary" bindtap="startNormal">开始今日复习</view>
+
+    <view style="height:12rpx"></view>
+    <view class="row" style="gap:12rpx">
+      <view style="flex:1" class="btn-ghost" bindtap="startMini">保底 3 分钟</view>
+      <view style="flex:1" class="btn-muted" bindtap="startWeak">薄弱点加练</view>
+    </view>
+
+    <view wx:if="{{status==='done'}}">
+      <view style="height:12rpx"></view>
+      <view class="btn-muted" bindtap="resetToday">重置今日（演示）</view>
+    </view>
+  </view>
+
+  <view style="height:18rpx"></view>
+
+  <view class="card">
+    <view class="row">
+      <view class="h2">洞察</view>
+      <view class="badge">少而准</view>
+    </view>
+    <view style="height:10rpx"></view>
+
+    <view class="row">
+      <view>
+        <view>薄弱点：{{plan.weakSpot.title}}</view>
+        <view class="muted small">近 3 次覆盖率 {{plan.weakSpot.coverage}}%</view>
+      </view>
+      <view class="btn-muted" style="padding:14rpx 14rpx; border-radius:14rpx;" bindtap="startWeak">加练 5 张</view>
+    </view>
+
+    <view style="height:12rpx"></view>
+    <view class="hr"></view>
+    <view class="row">
+      <view>
+        <view>本周目标：护理程序专题</view>
+        <view class="muted small">剩 2 个考点（演示）</view>
+      </view>
+      <view class="badge">周报 V2</view>
+    </view>
+  </view>
+</view>
